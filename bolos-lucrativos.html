@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolos Lucrativos — o guia para vender mais toda semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E7;
+    --cream-2:#F6E9D8;
+    --choc:#3A2419;
+    --choc-2:#5A3826;
+    --berry:#C2486B;
+    --berry-dark:#9E3554;
+    --gold:#D4A24C;
+    --pink-soft:#F2D9DE;
+    --line: rgba(58,36,25,0.15);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--choc);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--berry-dark);
+    font-weight:700;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--choc);
+  }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px;
+    max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:1.25rem;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand-dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--berry);
+    display:inline-block;
+  }
+  .nav-cta{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    background:var(--choc);
+    color:var(--cream);
+    padding:10px 18px;
+    border-radius:100px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--berry-dark); transform:translateY(-1px); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:36px 24px 90px;
+    max-width:1120px; margin:0 auto;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.85rem);
+    line-height:1.03;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--berry);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    max-width:46ch;
+    color:var(--choc-2);
+    margin-bottom:30px;
+  }
+  .hero-ctas{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--berry);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    padding:17px 30px;
+    border-radius:100px;
+    text-decoration:none;
+    box-shadow:0 10px 24px -8px rgba(194,72,107,0.55);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    border:none;
+    cursor:pointer;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px -8px rgba(194,72,107,0.65);
+    background:var(--berry-dark);
+  }
+  .btn-primary svg{ width:18px; height:18px; flex-shrink:0; }
+
+  .price-note{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    color:var(--choc-2);
+  }
+  .price-note b{ color:var(--berry-dark); }
+
+  /* ticket / recipe card visual */
+  .ticket{
+    position:relative;
+    background:var(--cream-2);
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    padding:34px 30px 30px;
+    transform:rotate(2.4deg);
+    box-shadow:0 24px 48px -18px rgba(58,36,25,0.28);
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width:26px; height:26px;
+    background:var(--cream);
+    border:1.5px solid var(--line);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .ticket::before{ left:-13px; }
+  .ticket::after{ right:-13px; }
+  .ticket-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    border-bottom:1.5px dashed var(--line);
+    padding-bottom:16px;
+    margin-bottom:16px;
+  }
+  .ticket-top .eyebrow{ color:var(--choc-2); }
+  .ticket-serial{ font-family:'Space Mono', monospace; font-size:0.75rem; color:var(--choc-2); opacity:0.7; }
+  .ticket h3{
+    font-size:1.7rem;
+    line-height:1.12;
+    margin-bottom:10px;
+  }
+  .ticket .desc{ font-size:0.92rem; color:var(--choc-2); margin-bottom:18px; }
+  .ticket-list{ list-style:none; display:flex; flex-direction:column; gap:9px; margin-bottom:20px; }
+  .ticket-list li{
+    display:flex; align-items:center; gap:9px;
+    font-size:0.86rem;
+    color:var(--choc);
+  }
+  .ticket-list li svg{ width:15px; height:15px; color:var(--berry); flex-shrink:0; }
+  .ticket-price{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-top:1.5px dashed var(--line);
+    padding-top:16px;
+  }
+  .ticket-price .old{
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    text-decoration:line-through;
+    color:var(--choc-2);
+    opacity:0.6;
+  }
+  .ticket-price .new{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:2rem;
+    color:var(--berry-dark);
+  }
+  .ticket-badge{
+    position:absolute; top:-14px; right:22px;
+    background:var(--gold);
+    color:var(--choc);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    padding:6px 14px;
+    border-radius:100px;
+    transform:rotate(-3deg);
+    box-shadow:0 6px 14px -6px rgba(0,0,0,0.3);
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:74px 24px; }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(1.8rem,3vw,2.5rem); margin-top:12px; line-height:1.08;}
+  .section-head p{ color:var(--choc-2); margin-top:14px; font-size:1.02rem; }
+
+  /* ---------- PAIN ---------- */
+  .pain{ background:var(--choc); color:var(--cream); }
+  .pain .eyebrow{ color:var(--gold); }
+  .pain .section-head p{ color:rgba(251,243,231,0.72); }
+  .pain-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .pain-card{
+    background:rgba(251,243,231,0.06);
+    border:1px solid rgba(251,243,231,0.14);
+    border-radius:10px;
+    padding:26px 22px;
+  }
+  .pain-card .quote-mark{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    color:var(--gold);
+    line-height:0.5;
+    display:block;
+    margin-bottom:14px;
+  }
+  .pain-card p{ font-size:0.98rem; color:rgba(251,243,231,0.88); }
+
+  /* ---------- INDEX / WHAT'S INSIDE ---------- */
+  .index-list{ display:flex; flex-direction:column; }
+  .index-item{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1.5px solid var(--line);
+  }
+  .index-item:last-child{ border-bottom:1.5px solid var(--line); }
+  .index-num{
+    font-family:'Space Mono', monospace;
+    font-size:0.85rem;
+    color:var(--berry-dark);
+    font-weight:700;
+    padding-top:4px;
+  }
+  .index-item h3{ font-size:1.28rem; margin-bottom:6px; }
+  .index-item p{ color:var(--choc-2); font-size:0.98rem; max-width:60ch; }
+
+  /* ---------- GALLERY / RESULT STRIP ---------- */
+  .strip{
+    background:var(--pink-soft);
+  }
+  .strip-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    text-align:center;
+  }
+  .strip-item .num{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:2.5rem;
+    color:var(--berry-dark);
+  }
+  .strip-item .lbl{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--choc-2);
+    margin-top:6px;
+  }
+
+  /* ---------- FOR WHOM ---------- */
+  .whom-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .whom-card{
+    border-radius:10px;
+    padding:26px;
+    border:1.5px solid var(--line);
+  }
+  .whom-card.yes{ background:rgba(194,72,107,0.06); border-color:rgba(194,72,107,0.3); }
+  .whom-card.no{ background:transparent; }
+  .whom-card h4{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    margin-bottom:14px;
+  }
+  .whom-card ul{ list-style:none; display:flex; flex-direction:column; gap:11px; }
+  .whom-card li{
+    font-size:0.95rem;
+    display:flex; gap:10px;
+    color:var(--choc-2);
+  }
+  .whom-card.yes li{ color:var(--choc); }
+  .whom-card li .mk{ flex-shrink:0; font-weight:700; }
+  .whom-card.yes li .mk{ color:var(--berry-dark); }
+  .whom-card.no li .mk{ color:var(--choc-2); opacity:0.6; }
+
+  /* ---------- FINAL CTA ---------- */
+  .final{
+    background:var(--choc);
+    color:var(--cream);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .final .wrap{ position:relative; z-index:1; max-width:680px; }
+  .final .eyebrow{ color:var(--gold); }
+  .final h2{ color:var(--cream); font-size:clamp(2rem,4vw,3rem); margin:16px 0 18px; }
+  .final p{ color:rgba(251,243,231,0.75); font-size:1.05rem; margin-bottom:34px; }
+  .final .btn-primary{ background:var(--gold); color:var(--choc); box-shadow:0 10px 24px -8px rgba(212,162,76,0.5); margin:0 auto; }
+  .final .btn-primary:hover{ background:#e3b563; box-shadow:0 14px 30px -8px rgba(212,162,76,0.65); }
+  .final .price-note{ color:rgba(251,243,231,0.6); margin-top:16px; }
+
+  .final-decor{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(194,72,107,0.25), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212,162,76,0.18), transparent 45%);
+  }
+
+  footer{
+    text-align:center;
+    padding:26px 24px 40px;
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    color:var(--choc-2);
+    opacity:0.6;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; gap:48px; }
+    .ticket{ transform:rotate(0deg); max-width:420px; margin:0 auto; }
+    .pain-grid{ grid-template-columns:1fr; }
+    .strip-grid{ grid-template-columns:repeat(2,1fr); gap:28px 20px; }
+    .whom-grid{ grid-template-columns:1fr; }
+    .index-item{ grid-template-columns:40px 1fr; gap:16px; }
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--berry-dark);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><span class="brand-dot"></span>Bolos Lucrativos</div>
+  <a class="nav-cta" href="#comprar">Baixar agora</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">E-book digital · 50 receitas · envio imediato</span>
+      <h1>Todo forno pode virar <em>uma fonte de renda extra</em></h1>
+      <p class="lead">Um guia direto ao ponto com as receitas de bolo que mais vendem, quanto cobrar sem sair no prejuízo e como fechar pedido todo fim de semana — mesmo começando do zero.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#comprar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-4.5-4.5M12 16l4.5-4.5"/><path d="M4 19h16"/></svg>
+          Quero o PDF agora
+        </a>
+        <span class="price-note">acesso imediato · <b>R$27,90</b></span>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <span class="ticket-badge">50 receitas</span>
+      <div class="ticket-top">
+        <div>
+          <span class="eyebrow">ficha do produto</span>
+          <div class="ticket-serial">Nº 0427 · PDF</div>
+        </div>
+      </div>
+      <h3>Bolos Lucrativos</h3>
+      <p class="desc">O passo a passo para transformar receita de bolo em produto que vende.</p>
+      <ul class="ticket-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>50 receitas com ficha técnica</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Planilha de precificação inclusa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dicas de embalagem e divulgação</li>
+      </ul>
+      <div class="ticket-price">
+        <span class="old">R$47,90</span>
+        <span class="new">R$27,90</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Se algo disso soa familiar</span>
+      <h2>Fazer bolo bom não é o problema. Transformar isso em renda, é.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card"><span class="quote-mark">“</span><p>Todo mundo elogia o meu bolo, mas na hora de cobrar eu travo e acabo cobrando barato demais.</p></div>
+      <div class="pain-card"><span class="quote-mark">“</span><p>Eu não sei quais receitas realmente valem a pena vender — algumas dão trabalho e deixam pouco lucro.</p></div>
+      <div class="pain-card"><span class="quote-mark">“</span><p>Faço um bolo ou outro por encomenda, mas queria transformar isso em algo constante, todo fim de semana.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="conteudo">
+  <div class="section-head">
+    <span class="eyebrow">O que tem dentro</span>
+    <h2>Um roteiro, não só receitas</h2>
+    <p>Cada capítulo resolve uma etapa do caminho entre "sei fazer bolo" e "vivo de vender bolo".</p>
+  </div>
+  <div class="index-list">
+    <div class="index-item">
+      <span class="index-num">01</span>
+      <div><h3>50 receitas campeãs de venda</h3><p>Escolhidas pelo custo-benefício: ingredientes fáceis de achar, alto rendimento e sabor que gera pedido repetido.</p></div>
+    </div>
+    <div class="index-item">
+      <span class="index-num">02</span>
+      <div><h3>Como precificar sem medo</h3><p>Planilha pronta para calcular ingrediente, tempo de forno e sua hora de trabalho — sem chutar o preço.</p></div>
+    </div>
+    <div class="index-item">
+      <span class="index-num">03</span>
+      <div><h3>Embalagem que vende antes de provar</h3><p>Como apresentar o bolo para ele parecer (e valer) mais, com opções de baixo custo.</p></div>
+    </div>
+    <div class="index-item">
+      <span class="index-num">04</span>
+      <div><h3>Divulgação para fechar pedido toda semana</h3><p>Roteiro simples de postagem e abordagem para vizinhança, grupos e redes sociais.</p></div>
+    </div>
+    <div class="index-item">
+      <span class="index-num">05</span>
+      <div><h3>Bônus: ficha técnica e planilha de custos</h3><p>Modelo pronto para preencher com suas receitas e manter o controle do lucro real.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="strip-grid">
+      <div class="strip-item"><div class="num">50</div><div class="lbl">receitas testadas</div></div>
+      <div class="strip-item"><div class="num">5</div><div class="lbl">capítulos práticos</div></div>
+      <div class="strip-item"><div class="num">1</div><div class="lbl">planilha de custos</div></div>
+      <div class="strip-item"><div class="num">PDF</div><div class="lbl">acesso vitalício</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="section-head">
+    <span class="eyebrow">Para quem é</span>
+    <h2>Vale a pena se você quer vender de verdade</h2>
+  </div>
+  <div class="whom-grid">
+    <div class="whom-card yes">
+      <h4>Este e-book é para você se…</h4>
+      <ul>
+        <li><span class="mk">✓</span>Já faz bolo e quer vender com mais frequência</li>
+        <li><span class="mk">✓</span>Quer parar de cobrar barato por medo</li>
+        <li><span class="mk">✓</span>Quer um plano simples para começar neste fim de semana</li>
+      </ul>
+    </div>
+    <div class="whom-card no">
+      <h4>Talvez não seja para você se…</h4>
+      <ul>
+        <li><span class="mk">–</span>Você busca curso com aulas em vídeo</li>
+        <li><span class="mk">–</span>Você já tem um negócio de bolos consolidado</li>
+        <li><span class="mk">–</span>Você não pretende vender, só cozinhar por hobby</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="comprar">
+  <div class="final-decor"></div>
+  <div class="wrap">
+    <span class="eyebrow">Acesso imediato</span>
+    <h2>Seu próximo pedido pode começar hoje</h2>
+    <p>Clique abaixo, baixe o PDF na hora e comece pela receita que você já sabe fazer melhor.</p>
+    <a class="btn-primary" href="https://drive.google.com/drive/folders/1U9FgJ0sqVso5FC51inl3X5DNOAhqt6xs?usp=drive_link" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-4.5-4.5M12 16l4.5-4.5"/><path d="M4 19h16"/></svg>
+      Baixar Bolos Lucrativos agora
+    </a>
+    <div class="price-note">PDF · R$27,90 · sem mensalidade</div>
+  </div>
+</section>
+
+<footer>Bolos Lucrativos — material digital para uso próprio.</footer>
+
+</body>
+</html>
